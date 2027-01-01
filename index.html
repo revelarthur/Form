@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Programme sportif et nutritionnel hebdomadaire avec suivi de progression.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Objectif Forme</title>
+<style>
+:root{--green:#25834b;--green-light:#e9f5ed;--ink:#202522;--muted:#707873;--line:#e6eae7;--bg:#f6f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;padding:22px 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+h1{font-size:21px;letter-spacing:.04em;margin:0;font-weight:800} .sub{font-size:12px;color:var(--muted);margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 100px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:15px;margin:0}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.big{font-size:28px;font-weight:750;color:var(--green)}
+.track{height:9px;border-radius:20px;background:#edf0ed;overflow:hidden;margin:10px 0 7px}.fill{height:100%;background:var(--green);width:0;transition:width .2s}
+button{border:0;border-radius:11px;background:var(--green);color:white;padding:11px 14px;font-weight:650;font-size:14px}
+button.secondary{background:#f0f3f0;color:#333}button:disabled{opacity:.35}
+.day{padding:0;overflow:hidden}.dayhead{padding:15px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.dayname{font-weight:750}.daytype{font-size:13px;color:var(--muted);margin-top:3px}.daybody{padding:0 15px 16px;border-top:1px solid var(--line)}
+.tick{display:flex;align-items:flex-start;gap:10px;padding:9px 0;font-size:14px;line-height:1.4;border-bottom:1px solid #f0f2f0}
+.tick:last-child{border-bottom:0}.tick input{width:19px;height:19px;accent-color:var(--green);flex:none;margin:0}
+.sectionlabel{font-size:11px;letter-spacing:.08em;font-weight:750;color:var(--muted);margin:15px 0 4px}
+.pill{background:var(--green-light);color:var(--green);font-size:12px;font-weight:700;padding:6px 10px;border-radius:30px}
+.rounds{display:flex;align-items:center;gap:14px}.rounds strong{font-size:23px;min-width:25px;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--muted);flex:1;max-width:180px;padding:8px 4px;font-size:12px}nav button.active{color:var(--green);background:var(--green-light)}
+.panel{display:none}.panel.active{display:block}.historyrow{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>OBJECTIF FORME</h1><div class="sub">Mon programme · sport & nutrition</div></div><span class="pill" id="weekPill">Semaine 1</span></div></header>
+<main>
+<section id="home" class="panel active">
+ <div class="card">
+  <div class="row"><h2>Ma progression</h2><span class="big" id="percent">0%</span></div>
+  <div class="track"><div class="fill" id="bar"></div></div><div class="muted" id="count">0 élément validé</div>
+ </div>
+ <div class="card">
+  <div class="row"><div><h2 style="margin-bottom:4px">Progression musculaire</h2><div class="muted">Tours par séance de renforcement</div></div><div class="rounds"><button class="secondary" id="minus">−</button><strong id="roundCount">2</strong><button id="plus">+</button></div></div>
+  <div class="note">Commence par 2 tours. Passe à 3 lorsque tu réalises les exercices confortablement, avec une bonne technique.</div>
+ </div>
+ <h2>Mon planning</h2><div id="days"></div>
+ <div class="card"><h2>Fin de semaine</h2><div class="muted" style="margin-bottom:12px">Archive ta semaine et démarre la suivante. Tes semaines précédentes restent consultables dans Progression.</div><button id="newWeek">Terminer la semaine et commencer la suivante</button></div>
+</section>
+<section id="program" class="panel"><div class="card"><h2>Conseils d'entraînement</h2><p class="muted">Effectue les mouvements sans douleur et privilégie une technique contrôlée. Le sac à dos doit rester léger et stable. Prends du repos entre les tours si nécessaire.</p><p class="muted">Les jours sans musculation sont prévus pour entretenir l'endurance, la mobilité et la récupération.</p></div><div id="programDays"></div></section>
+<section id="nutrition" class="panel"><div class="card"><h2>Nutrition de la semaine</h2><p class="muted">Coche les repas au fil de la journée. Les portions sont à adapter à ta faim, à ton activité et à tes besoins.</p></div><div id="mealDays"></div></section>
+<section id="progress" class="panel"><div class="card"><h2>Historique</h2><div class="muted">Semaines archivées et régularité.</div><div id="history" style="margin-top:12px"></div></div></section>
+</main>
+<nav><button class="active" data-tab="home">Accueil</button><button data-tab="program">Programme</button><button data-tab="nutrition">Nutrition</button><button data-tab="progress">Progression</button></nav>
+<script>
+const days=[
+{name:"Lundi",activity:"Natation",detail:"15–25 min à allure modérée",meals:["Avoine, skyr ou fromage blanc, pomme et quelques noix","Poulet, quinoa et légumes rôtis","Saumon, pommes de terre et haricots verts"],ex:[]},
+{name:"Mardi",activity:"Musculation A",detail:"Squats 12–15 · Pompes 8–12 · Pont fessier 15 · Gainage 30–45 s",meals:["2 œufs, pain complet et fruit","Salade de lentilles, feta et crudités","Chili de haricots rouges et dinde, salade"],ex:["Squats 12–15","Pompes 8–12","Pont fessier 15","Gainage 30–45 s"]},
+{name:"Mercredi",activity:"Marche et mobilité",detail:"Marche rapide 15–20 min, puis mobilité douce",meals:["Skyr, banane et avoine","Wrap complet au thon et crudités","Omelette aux légumes, salade et pain complet"],ex:[]},
+{name:"Jeudi",activity:"Musculation B",detail:"Fentes arrière 8–10/jambe · Développé épaules 10–12 · Pont fessier 15 · Dead bug 8–10/côté",meals:["Fromage blanc, poire et muesli peu sucré","Bœuf maigre, riz et brocoli","Soupe de légumes, tartines de houmous et œuf"],ex:["Fentes arrière 8–10 par jambe","Développé épaules avec bouteilles 10–12","Pont fessier 15","Dead bug 8–10 par côté"]},
+{name:"Vendredi",activity:"Cardio doux",detail:"15 min : alterner 1 min rapide et 1 min facile",meals:["Pain complet, fine couche de beurre de cacahuète et fruit","Salade de pois chiches, poulet et légumes","Cabillaud, patate douce et courgettes"],ex:[]},
+{name:"Samedi",activity:"Musculation C",detail:"Soulevé de terre avec sac à dos 12–15 · Pompes 8–12 · Step-ups 10/jambe · Gainage latéral 20–30 s/côté",meals:["Porridge, fruits rouges et skyr","Pâtes complètes, sauce tomate, thon et légumes","Poulet, légumes sautés et riz"],ex:["Soulevé de terre avec sac à dos 12–15","Pompes 8–12","Step-ups 10 par jambe","Gainage latéral 20–30 s par côté"]},
+{name:"Dimanche",activity:"Récupération active",detail:"Marche confortable ou mobilité 15–30 min",meals:["Omelette, pain complet et fruit","Saumon ou tofu, boulgour et salade","Lentilles mijotées aux légumes et yaourt nature"],ex:[]}
+];
+const KEY="objectif-forme-v1";
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{week:1,rounds:2,checks:{},history:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const total=()=>days.reduce((n,d)=>n+1+d.ex.length+3,0);
+function isDone(k){return !!state.checks[k]}
+function setDone(k,v){state.checks[k]=v;save();render()}
+function makeCheck(key,label){let l=document.createElement("label");l.className="tick";let c=document.createElement("input");c.type="checkbox";c.checked=isDone(key);c.addEventListener("change",()=>setDone(key,c.checked));let s=document.createElement("span");s.textContent=label;l.append(c,s);return l}
+function cardDay(d,i,mode){let card=document.createElement("div");card.className="card day";let head=document.createElement("div");head.className="dayhead";let left=document.createElement("div");left.style.flex="1";let nm=document.createElement("div");nm.className="dayname";nm.textContent=d.name;let ty=document.createElement("div");ty.className="daytype";ty.textContent=d.activity;left.append(nm,ty);let mark=document.createElement("span");mark.className="pill";mark.textContent=isDone(i+"-activity")?"Fait":"À faire";head.append(left,mark);let arrow=document.createElement("span");arrow.textContent="⌄";head.append(arrow);let body=document.createElement("div");body.className="daybody";body.hidden=mode==="home"&&i!==new Date().getDay()-1;
+head.addEventListener("click",()=>body.hidden=!body.hidden);card.append(head,body);
+if(mode!=="nutrition"){let lab=document.createElement("div");lab.className="sectionlabel";lab.textContent="SÉANCE";body.append(lab);let p=document.createElement("p");p.className="muted";p.textContent=d.detail;body.append(p);body.append(makeCheck(i+"-activity","Séance terminée"));
+if(d.ex.length){let exlab=document.createElement("div");exlab.className="sectionlabel";exlab.textContent="EXERCICES · "+state.rounds+" TOURS";body.append(exlab);d.ex.forEach((e,j)=>body.append(makeCheck(i+"-ex-"+j,e)))}}
+if(mode!=="program"){let lab=document.createElement("div");lab.className="sectionlabel";lab.textContent="REPAS";body.append(lab);["Petit-déjeuner","Déjeuner","Dîner"].forEach((m,j)=>{let ml=document.createElement("div");ml.className="sectionlabel";ml.textContent=m.toUpperCase();body.append(ml,makeCheck(i+"-meal-"+j,d.meals[j]))})}
+return card}
+function render(){document.getElementById("weekPill").textContent="Semaine "+state.week;document.getElementById("roundCount").textContent=state.rounds;let n=Object.values(state.checks).filter(Boolean).length;let pct=Math.round(n/total()*100);document.getElementById("percent").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";document.getElementById("count").textContent=n+" élément(s) validé(s) sur "+total();
+["days","programDays","mealDays"].forEach(id=>document.getElementById(id).replaceChildren());
+days.forEach((d,i)=>{document.getElementById("days").append(cardDay(d,i,"home"));document.getElementById("programDays").append(cardDay(d,i,"program"));document.getElementById("mealDays").append(cardDay(d,i,"nutrition"))});
+let h=document.getElementById("history");h.replaceChildren();if(!state.history.length){let p=document.createElement("p");p.className="muted";p.textContent="Aucune semaine archivée pour le moment.";h.append(p)}state.history.slice().reverse().forEach(x=>{let r=document.createElement("div");r.className="historyrow";r.textContent="Semaine "+x.week+" · "+x.percent+"% des éléments validés";h.append(r)})}
+document.getElementById("minus").onclick=()=>{state.rounds=Math.max(2,state.rounds-1);save();render()};document.getElementById("plus").onclick=()=>{state.rounds=Math.min(3,state.rounds+1);save();render()};
+document.getElementById("newWeek").onclick=()=>{if(!confirm("Archiver cette semaine et commencer la suivante ?"))return;let n=Object.values(state.checks).filter(Boolean).length;state.history.push({week:state.week,percent:Math.round(n/total()*100)});state.week++;state.checks={};save();render();window.scrollTo(0,0)};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));window.scrollTo(0,0)});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script>
+</body></html>

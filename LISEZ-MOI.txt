@@ -1,0 +1,19 @@
+OBJECTIF FORME — installation
+
+CONTENU
+- index.html : application
+- manifest.webmanifest : informations d'installation
+- sw.js : cache hors connexion
+- icon-192.png / icon-512.png : icônes
+
+IMPORTANT
+Pour proposer l'installation PWA sur iPhone, les fichiers doivent être publiés sur une adresse HTTPS.
+La méthode la plus simple est GitHub Pages (gratuit) :
+1. Sur le Mac, crée un compte GitHub si nécessaire et connecte-toi.
+2. Crée un nouveau dépôt public nommé objectif-forme.
+3. Envoie les 5 fichiers de ce dossier à la racine du dépôt.
+4. Dans Settings > Pages, choisis Deploy from a branch, puis main et /(root), et enregistre.
+5. Quand GitHub affiche l'adresse HTTPS du site, ouvre-la dans Safari sur l'iPhone.
+6. Appuie sur Partager > Sur l'écran d'accueil > Ajouter.
+
+Les cases cochées et l'historique sont enregistrés localement dans le navigateur de chaque appareil. Ils ne se synchronisent pas automatiquement entre Mac et iPhone.
